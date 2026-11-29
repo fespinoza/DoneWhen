@@ -31,17 +31,34 @@
     },
     { "kind": "folder", "path": "DoneWhenTests", "target-membership": [ "DoneWhenTests" ] },
     {
+      "kind": "folder",
+      "path": "DoneWhenWidgets",
+      "target-membership": [
+        "DoneWhenWidgetsExtension",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "DoneWhenWidgetsExtension",
+          "exclusions": [
+            "Resources/Info.plist",
+          ],
+        },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/DoneWhen.app", "id": "9B9D8F6530226CE2004A76F6", "type": "wrapper.application", "index": false },
         { "path": "<PRODUCTS>/DoneWhenTests.xctest", "id": "9B770A713033A9DD005007E0", "type": "wrapper.cfbundle", "index": false },
+        { "path": "<PRODUCTS>/DoneWhenWidgetsExtension.appex", "id": "9B065D5330BC260A00212E7F", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "DoneWhen/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     }, {
       "kind": "group",
       "name": "Frameworks",
       "children": [
         { "path": "<SDK>/System/Library/Frameworks/CloudKit.framework", "target-membership": [ "DoneWhen/frameworks" ] },
+        { "path": "/System/Library/Frameworks/WidgetKit.framework", "target-membership": [ "DoneWhenWidgetsExtension/frameworks" ] },
+        { "path": "/System/Library/Frameworks/SwiftUI.framework", "target-membership": [ "DoneWhenWidgetsExtension/frameworks" ] },
       ],
     },
   ],
@@ -55,10 +72,18 @@
         { "name": "Debug", "file": { "anchor": "DoneWhen", "relative-path": "Config/Config-Debug.xcconfig" } },
         { "name": "Release", "file": { "anchor": "DoneWhen", "relative-path": "Config/Config-Release.xcconfig" } },
       ],
+      "dependencies": [
+        "DoneWhenWidgetsExtension",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
+        {
+          "kind": "copy",
+          "name": "Embed Foundation Extensions",
+          "bundle-base-path": "plugins-directory",
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME[config=Debug]": "AppIcon-Debug",
@@ -146,6 +171,56 @@
         "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/DoneWhen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DoneWhen",
         "XROS_DEPLOYMENT_TARGET": "27.0",
       },
+    }, {
+      "name": "DoneWhenWidgetsExtension",
+      "id": "9B065D5230BC260A00212E7F",
+      "product": "Products/DoneWhenWidgetsExtension.appex",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME": "WidgetBackground",
+        "CODE_SIGN_ENTITLEMENTS": "DoneWhenWidgets/Resources/DoneWhenWidgetsExtension.entitlements",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "DEVELOPMENT_TEAM": "4E6CZX3H5W",
+        "ENABLE_APP_SANDBOX": "YES",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "DoneWhenWidgets/Resources/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "DoneWhenWidgets",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "",
+        "IPHONEOS_DEPLOYMENT_TARGET": "27.2",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+          "@executable_path/../../Frameworks",
+        ],
+        "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]": [
+          "$(inherited)",
+          "@executable_path/../Frameworks",
+          "@executable_path/../../../../Frameworks",
+        ],
+        "MACOSX_DEPLOYMENT_TARGET": "27.2",
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.fespinozacast.projects.youtube.DoneWhen.DoneWhenWidgets",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "REGISTER_APP_GROUPS": "YES",
+        "SDKROOT": "auto",
+        "SKIP_INSTALL": "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator macosx xros xrsimulator",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2,7",
+        "XROS_DEPLOYMENT_TARGET": "27.2",
+      },
     },
   ],
   "build-settings": {
@@ -213,5 +288,5 @@
     "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
   },
   "last-upgrade": "27.1",
-  "last-swift-update": "26.6",
+  "last-swift-update": "27.2",
 }
