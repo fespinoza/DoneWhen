@@ -7,6 +7,8 @@
 
 import WidgetKit
 import SwiftUI
+import SwiftData
+import DoneWhenData
 
 struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> SimpleEntry {
@@ -33,9 +35,69 @@ struct Provider: TimelineProvider {
         completion(timeline)
     }
 
-//    func relevances() async -> WidgetRelevances<Void> {
-//        // Generate a list containing the contexts this widget is relevant in.
-//    }
+    func loadData(inMemory: Bool) -> [Event] {
+        let schema = Schema([
+            Event.self,
+            Occurrence.self,
+        ])
+
+        let modelConfiguration: ModelConfiguration
+
+        do {
+
+            if inMemory {
+                modelConfiguration = .init(
+                    schema: schema,
+                    isStoredInMemoryOnly: true,
+                    cloudKitDatabase: .none
+                )
+            } else {
+                let cloudKitEnvironment = (Bundle.main.object(forInfoDictionaryKey: "CLOUDKIT_ENVIRONMENT") as? String) ?? "development"
+
+                let appGroupID = "group.com.fespinozacast.projects.youtube.done-when"
+
+                let storePath: String
+                if cloudKitEnvironment.lowercased() == "development" {
+                    print("running in development CloudKit environment")
+                    storePath = "debug-store.sqlite"
+                } else {
+                    print("running in '\(cloudKitEnvironment)'")
+                    storePath = "release-store.sqlite"
+                }
+
+                guard let groupURL = FileManager.default.containerURL(
+                    forSecurityApplicationGroupIdentifier: appGroupID
+                ) else {
+                    fatalError("App Group container not available — check entitlements")
+                }
+
+                let storeDirectory = groupURL.appending(path: "Library/Application Support", directoryHint: .isDirectory)
+                try FileManager.default.createDirectory(at: storeDirectory, withIntermediateDirectories: true)
+
+                let storeURL = storeDirectory.appending(path: storePath)
+
+                modelConfiguration = ModelConfiguration(
+                    schema: schema,
+                    url: storeURL
+                )
+            }
+
+            let container = try ModelContainer(
+                for: schema,
+                migrationPlan: MigrationPlan.self,
+                configurations: [modelConfiguration]
+            )
+
+            let context = ModelContext(container)
+
+            let descriptor = FetchDescriptor<Event>()
+            let habits = try context.fetch(descriptor)
+
+            return habits
+        } catch {
+            return []
+        }
+    }
 }
 
 struct SimpleEntry: TimelineEntry {
