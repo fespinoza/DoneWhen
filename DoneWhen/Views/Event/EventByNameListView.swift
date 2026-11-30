@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import DoneWhenData
 
 extension Event {
     var repetitionStateColor: Color {

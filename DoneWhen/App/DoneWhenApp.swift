@@ -7,6 +7,11 @@
 
 import SwiftUI
 import SwiftData
+import DoneWhenData
+
+//typealias Event = DoneWhenData.Event
+//typealias Occurrence = DoneWhenData.Occurrence
+//typealias RepeatPeriod = DoneWhenData.RepeatPeriod
 
 extension TimeInterval {
     var hour: TimeInterval { hours }
