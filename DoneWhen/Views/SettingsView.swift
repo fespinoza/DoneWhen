@@ -1,4 +1,5 @@
 import SwiftUI
+import DoneWhenData
 
 struct SettingsView: View {
     @AppStorage(Anonymization.preferenceKey) private var anonymizeData = false

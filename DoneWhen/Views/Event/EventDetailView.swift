@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import DoneWhenData
 
 struct EventDetailView: View {
     @AppStorage(Anonymization.preferenceKey) private var anonymizeData = false
