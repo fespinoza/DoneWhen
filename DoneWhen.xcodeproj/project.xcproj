@@ -11,6 +11,21 @@
     ],
   },
   "files": [
+    {
+      "kind": "folder",
+      "path": "Packages",
+      "target-membership": [
+        "DoneWhen",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "DoneWhen",
+          "exclusions": [
+            "DoneWhenData",
+          ],
+        },
+      ],
+    },
     { "kind": "folder", "path": "docs" },
     {
       "kind": "folder",
@@ -83,6 +98,12 @@
           "kind": "copy",
           "name": "Embed Foundation Extensions",
           "bundle-base-path": "plugins-directory",
+        },
+      ],
+      "package-product-members": [
+        {
+          "product-name": "DoneWhenData",
+          "build-phase": { "build-phase": "frameworks" },
         },
       ],
       "build-settings": {

@@ -1,20 +1,20 @@
 import SwiftData
 import Foundation
 
-typealias CurrentVersion = ModelsV3
+public typealias CurrentVersion = ModelsV3
 
-typealias Event = CurrentVersion.Event
-typealias Occurrence = CurrentVersion.Occurrence
-typealias RepeatPeriod = CurrentVersion.RepeatPeriod
+public typealias Event = CurrentVersion.Event
+public typealias Occurrence = CurrentVersion.Occurrence
+public typealias RepeatPeriod = CurrentVersion.RepeatPeriod
 
-enum MigrationPlan: SchemaMigrationPlan {
-    static let schemas: [any VersionedSchema.Type] = [
+public enum MigrationPlan: SchemaMigrationPlan {
+    public static let schemas: [any VersionedSchema.Type] = [
         ModelsV1.self,
         ModelsV2.self,
         ModelsV3.self,
     ]
 
-    static let stages: [MigrationStage] = [
+    public static let stages: [MigrationStage] = [
         .custom(
             fromVersion: ModelsV1.self,
             toVersion: ModelsV2.self,
@@ -31,21 +31,21 @@ enum MigrationPlan: SchemaMigrationPlan {
     ]
 }
 
-enum ModelsV1: VersionedSchema {
-    static let models: [any PersistentModel.Type] = [Event.self, Occurrence.self]
-    static let versionIdentifier: Schema.Version = .init(1, 0, 0)
+public enum ModelsV1: VersionedSchema {
+    public static let models: [any PersistentModel.Type] = [Event.self, Occurrence.self]
+    public static let versionIdentifier: Schema.Version = .init(1, 0, 0)
 
     @Model
-    class Event {
-        var name: String = ""
-        var creationDate: Date = Date()
-        var repeatInterval: Int?
-        var repeatPeriod: RepeatPeriod?
+    public class Event {
+        public var name: String = ""
+        public var creationDate: Date = Date()
+        public var repeatInterval: Int?
+        public var repeatPeriod: RepeatPeriod?
 
         @Relationship(deleteRule: .cascade, inverse: \Occurrence.event)
-        var occurrences: [Occurrence]? = []
+        public var occurrences: [Occurrence]? = []
 
-        init(
+        public init(
             name: String,
             creationDate: Date = .init(),
             repeatInterval: Int? = nil,
@@ -57,12 +57,12 @@ enum ModelsV1: VersionedSchema {
             self.repeatPeriod = repeatPeriod
         }
 
-        var lastOccurrence: Occurrence? {
+        public var lastOccurrence: Occurrence? {
             occurrences?.sorted(by: { $0.date < $1.date }).last
         }
     }
 
-    enum RepeatPeriod: String, Codable, CaseIterable {
+    public enum RepeatPeriod: String, Codable, CaseIterable {
         case day
         case week
         case month
@@ -70,12 +70,12 @@ enum ModelsV1: VersionedSchema {
     }
 
     @Model
-    class Occurrence {
-        var event: Event? = nil
+    public class Occurrence {
+        public var event: Event? = nil
 
-        var date: Date = Date()
+        public var date: Date = Date()
 
-        init(event: Event, date: Date) {
+        public init(event: Event, date: Date) {
             self.event = event
             self.date = date
         }
@@ -83,21 +83,21 @@ enum ModelsV1: VersionedSchema {
 }
 
 enum ModelsV2: VersionedSchema {
-    static let models: [any PersistentModel.Type] = [Event.self, Occurrence.self]
-    static let versionIdentifier: Schema.Version = .init(2, 0, 0)
+    public static let models: [any PersistentModel.Type] = [Event.self, Occurrence.self]
+    public static let versionIdentifier: Schema.Version = .init(2, 0, 0)
 
     @Model
-    class Event {
-        var name: String = ""
-        var creationDate: Date = Date()
-        var repeatInterval: Int?
-        var repeatPeriod: RepeatPeriod?
-        var lastOccurrenceDate: Date?
+    public class Event {
+        public var name: String = ""
+        public var creationDate: Date = Date()
+        public var repeatInterval: Int?
+        public var repeatPeriod: RepeatPeriod?
+        public var lastOccurrenceDate: Date?
 
         @Relationship(deleteRule: .cascade, inverse: \Occurrence.event)
-        var occurrences: [Occurrence]? = []
+        public var occurrences: [Occurrence]? = []
 
-        init(
+        public init(
             name: String,
             creationDate: Date = .init(),
             repeatInterval: Int? = nil,
@@ -111,15 +111,15 @@ enum ModelsV2: VersionedSchema {
             self.lastOccurrenceDate = lastOccurrenceDate
         }
 
-        var lastOccurrence: Occurrence? {
+        public var lastOccurrence: Occurrence? {
             occurrences?.sorted(by: { $0.date < $1.date }).last
         }
 
-        func recomputeLastOccurrenceDate() {
+        public func recomputeLastOccurrenceDate() {
             lastOccurrenceDate = occurrences?.map(\.date).max()
         }
 
-        func daysSinceLastOccurrence(with calendar: Calendar = .current, to date: Date = .init()) -> Int? {
+        public func daysSinceLastOccurrence(with calendar: Calendar = .current, to date: Date = .init()) -> Int? {
             guard let lastOccurrenceDate else { return nil }
 
             let start = calendar.startOfDay(for: lastOccurrenceDate)
@@ -129,7 +129,7 @@ enum ModelsV2: VersionedSchema {
         }
     }
 
-    enum RepeatPeriod: String, Codable, CaseIterable {
+    public enum RepeatPeriod: String, Codable, CaseIterable {
         case day
         case week
         case month
@@ -149,23 +149,23 @@ enum ModelsV2: VersionedSchema {
     }
 }
 
-enum ModelsV3: VersionedSchema {
-    static let models: [any PersistentModel.Type] = [Event.self, Occurrence.self]
-    static let versionIdentifier: Schema.Version = .init(3, 0, 0)
+public enum ModelsV3: VersionedSchema {
+    public static let models: [any PersistentModel.Type] = [Event.self, Occurrence.self]
+    public static let versionIdentifier: Schema.Version = .init(3, 0, 0)
 
     @Model
-    class Event {
-        var name: String = ""
-        var creationDate: Date = Date()
-        var repeatInterval: Int?
-        var repeatPeriod: RepeatPeriod?
-        var lastOccurrenceDate: Date?
-        var descriptionContent: String = ""
+    public class Event {
+        public var name: String = ""
+        public var creationDate: Date = Date()
+        public var repeatInterval: Int?
+        public var repeatPeriod: RepeatPeriod?
+        public var lastOccurrenceDate: Date?
+        public var descriptionContent: String = ""
 
         @Relationship(deleteRule: .cascade, inverse: \Occurrence.event)
-        var occurrences: [Occurrence]? = []
+        public var occurrences: [Occurrence]? = []
 
-        init(
+        public init(
             name: String,
             creationDate: Date = .init(),
             repeatInterval: Int? = nil,
@@ -181,15 +181,15 @@ enum ModelsV3: VersionedSchema {
             self.descriptionContent = descriptionContent
         }
 
-        var lastOccurrence: Occurrence? {
+        public var lastOccurrence: Occurrence? {
             occurrences?.sorted(by: { $0.date < $1.date }).last
         }
 
-        func recomputeLastOccurrenceDate() {
+        public func recomputeLastOccurrenceDate() {
             lastOccurrenceDate = occurrences?.map(\.date).max()
         }
 
-        func daysSinceLastOccurrence(with calendar: Calendar = .current, to date: Date = .init()) -> Int? {
+        public func daysSinceLastOccurrence(with calendar: Calendar = .current, to date: Date = .init()) -> Int? {
             guard let lastOccurrenceDate else { return nil }
 
             let start = calendar.startOfDay(for: lastOccurrenceDate)
@@ -199,7 +199,7 @@ enum ModelsV3: VersionedSchema {
         }
     }
 
-    enum RepeatPeriod: String, Codable, CaseIterable {
+    public enum RepeatPeriod: String, Codable, CaseIterable {
         case day
         case week
         case month
@@ -207,12 +207,12 @@ enum ModelsV3: VersionedSchema {
     }
 
     @Model
-    class Occurrence {
-        var event: Event? = nil
+    public class Occurrence {
+        public var event: Event? = nil
 
-        var date: Date = Date()
+        public var date: Date = Date()
 
-        init(event: Event, date: Date) {
+        public init(event: Event, date: Date) {
             self.event = event
             self.date = date
         }

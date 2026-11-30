@@ -1,13 +1,13 @@
 import Foundation
 import SwiftData
 
-struct EventDisplayItem: Identifiable {
-    let event: Event
-    let name: String
+public struct EventDisplayItem: Identifiable {
+    public let event: Event
+    public let name: String
 
-    var id: PersistentIdentifier { event.persistentModelID }
+    public var id: PersistentIdentifier { event.persistentModelID }
 
-    static func prepare(
+    public static func prepare(
         _ events: [Event],
         filterText: String,
         ascending: Bool,

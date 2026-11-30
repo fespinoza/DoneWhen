@@ -3,7 +3,7 @@ import Foundation
 // I won't care about this code
 // It's AI slop, quick and dirty to help me demo the app and anonymize personal information
 
-struct TextAnonymizer {
+public struct TextAnonymizer: Sendable {
     enum ConfigurationError: Error {
         case invalidEntry
         case duplicateKey
@@ -16,7 +16,7 @@ struct TextAnonymizer {
         try self.init(dictionary: JSONDecoder().decode([String: String].self, from: data))
     }
 
-    init(dictionary: [String: String]) throws {
+    public init(dictionary: [String: String]) throws {
         let keys = dictionary.keys.sorted {
             $0.count == $1.count ? $0 < $1 : $0.count > $1.count
         }
@@ -38,14 +38,14 @@ struct TextAnonymizer {
         replacements = dictionary
     }
 
-    static func load(bundle: Bundle = .main) throws -> TextAnonymizer {
+    public static func load(bundle: Bundle = .main) throws -> TextAnonymizer {
         guard let url = bundle.url(forResource: "Anonymization", withExtension: "json") else {
             return try TextAnonymizer(dictionary: [:])
         }
         return try TextAnonymizer(data: Data(contentsOf: url))
     }
 
-    func anonymize(_ text: String) -> String {
+    public func anonymize(_ text: String) -> String {
         guard !replacements.isEmpty else { return text }
         let scalars = text.unicodeScalars
         func isWordCharacter(at index: String.Index) -> Bool {
@@ -96,16 +96,16 @@ struct TextAnonymizer {
     }
 }
 
-enum Anonymization {
-    static let preferenceKey = "anonymizeData"
-    static let configuration = Result { try TextAnonymizer.load() }
+public enum Anonymization {
+    public static let preferenceKey = "anonymizeData"
+    public static let configuration = Result { try TextAnonymizer.load() }
 
-    static var isAvailable: Bool {
+    public static var isAvailable: Bool {
         if case .success = configuration { return true }
         return false
     }
 
-    static func displayName(_ name: String, enabled: Bool) -> String {
+    public static func displayName(_ name: String, enabled: Bool) -> String {
         guard enabled, case let .success(anonymizer) = configuration else { return name }
         return anonymizer.anonymize(name)
     }
