@@ -35,6 +35,8 @@ extension ProcessInfo {
 }
 
 struct ContainerFactory {
+    static let appGroupID = "group.com.fespinozacast.projects.youtube.done-when"
+
     private static func createContainer(inMemory: Bool) throws -> ModelContainer {
         let schema = Schema([
             Event.self,
@@ -61,9 +63,21 @@ struct ContainerFactory {
                 storePath = "release-store.sqlite"
             }
 
-            let storeURL = URL.applicationSupportDirectory.appending(path: storePath)
+            guard let groupURL = FileManager.default.containerURL(
+                forSecurityApplicationGroupIdentifier: Self.appGroupID
+            ) else {
+                fatalError("App Group container not available — check entitlements")
+            }
 
-            modelConfiguration = ModelConfiguration(schema: schema, url: storeURL)
+            let storeDirectory = groupURL.appending(path: "Library/Application Support", directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: storeDirectory, withIntermediateDirectories: true)
+
+            let storeURL = storeDirectory.appending(path: storePath)
+
+            modelConfiguration = ModelConfiguration(
+                schema: schema,
+                url: storeURL
+            )
         }
 
         let container = try ModelContainer(
