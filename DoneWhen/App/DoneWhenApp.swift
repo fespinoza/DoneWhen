@@ -34,54 +34,12 @@ struct ContainerFactory {
     static let appGroupID = "group.com.fespinozacast.projects.youtube.done-when"
 
     private static func createContainer(inMemory: Bool) throws -> ModelContainer {
-        let schema = Schema([
-            Event.self,
-            Occurrence.self,
-        ])
-
-        let modelConfiguration: ModelConfiguration
-
-        if inMemory {
-            modelConfiguration = .init(
-                schema: schema,
-                isStoredInMemoryOnly: true,
-                cloudKitDatabase: .none
-            )
+        let mode: Mode = if inMemory {
+            .inMemory
         } else {
-            let cloudKitEnvironment = (Bundle.main.object(forInfoDictionaryKey: "CLOUDKIT_ENVIRONMENT") as? String) ?? "development"
-
-            let storePath: String
-            if cloudKitEnvironment.lowercased() == "development" {
-                print("running in development CloudKit environment")
-                storePath = "debug-store.sqlite"
-            } else {
-                print("running in '\(cloudKitEnvironment)'")
-                storePath = "release-store.sqlite"
-            }
-
-            guard let groupURL = FileManager.default.containerURL(
-                forSecurityApplicationGroupIdentifier: Self.appGroupID
-            ) else {
-                fatalError("App Group container not available — check entitlements")
-            }
-
-            let storeDirectory = groupURL.appending(path: "Library/Application Support", directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: storeDirectory, withIntermediateDirectories: true)
-
-            let storeURL = storeDirectory.appending(path: storePath)
-
-            modelConfiguration = ModelConfiguration(
-                schema: schema,
-                url: storeURL
-            )
+            .cloudKitSync(try Bundle.main.cloudKitEnvironment)
         }
-
-        let container = try ModelContainer(
-            for: schema,
-            migrationPlan: MigrationPlan.self,
-            configurations: [modelConfiguration]
-        )
-        print("store --- \(modelConfiguration.url) -- inMemory: \(inMemory ? "yes" : "no")")
+        let container = try ContainerLoader.load(with: mode)
         return container
     }
 

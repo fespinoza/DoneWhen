@@ -1,8 +1,8 @@
 {
   "default-configuration": "Release",
   "configurations": [
-    { "name": "Debug", "file": { "anchor": "DoneWhen", "relative-path": "Config/Config-Debug.xcconfig" } },
-    { "name": "Release", "file": { "anchor": "DoneWhen", "relative-path": "Config/Config-Release.xcconfig" } },
+    { "name": "Debug", "file": { "anchor": "Config", "relative-path": "Config-Debug.xcconfig" } },
+    { "name": "Release", "file": { "anchor": "Config", "relative-path": "Config-Release.xcconfig" } },
   ],
   "localizations": {
     "development": "en",
@@ -97,7 +97,7 @@
       "product": "Products/DoneWhen.app",
       "product-type": "application",
       "specialized-configurations": [
-        { "name": "Debug", "file": { "anchor": "DoneWhen", "relative-path": "Config/Config-Debug.xcconfig" } },
+        { "name": "Debug", "file": { "anchor": "Config", "relative-path": "Config-Debug.xcconfig" } },
         { "name": "Release", "file": { "anchor": "DoneWhen", "relative-path": "Config/Config-Release.xcconfig" } },
       ],
       "dependencies": [
@@ -210,6 +210,10 @@
       "id": "9B065D5230BC260A00212E7F",
       "product": "Products/DoneWhenWidgetsExtension.appex",
       "product-type": "app-extension",
+      "specialized-configurations": [
+        { "name": "Debug", "file": { "anchor": "Config", "relative-path": "Config-Debug.xcconfig" } },
+        { "name": "Release", "file": { "anchor": "Config", "relative-path": "Config-Release.xcconfig" } },
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
@@ -226,10 +230,20 @@
         "ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME": "WidgetBackground",
         "CODE_SIGN_ENTITLEMENTS": "DoneWhenWidgets/Resources/DoneWhenWidgetsExtension.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "1",
+        "CURRENT_PROJECT_VERSION": "9",
         "DEVELOPMENT_TEAM": "4E6CZX3H5W",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
+        "ENABLE_INCOMING_NETWORK_CONNECTIONS": "NO",
+        "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
+        "ENABLE_RESOURCE_ACCESS_AUDIO_INPUT": "NO",
+        "ENABLE_RESOURCE_ACCESS_BLUETOOTH": "NO",
+        "ENABLE_RESOURCE_ACCESS_CALENDARS": "NO",
+        "ENABLE_RESOURCE_ACCESS_CAMERA": "NO",
+        "ENABLE_RESOURCE_ACCESS_CONTACTS": "NO",
+        "ENABLE_RESOURCE_ACCESS_LOCATION": "NO",
+        "ENABLE_RESOURCE_ACCESS_PRINTING": "NO",
+        "ENABLE_RESOURCE_ACCESS_USB": "NO",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "DoneWhenWidgets/Resources/Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "DoneWhenWidgets",
