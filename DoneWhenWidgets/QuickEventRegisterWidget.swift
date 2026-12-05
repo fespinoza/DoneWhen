@@ -9,6 +9,7 @@ import WidgetKit
 import SwiftUI
 import SwiftData
 import DoneWhenData
+import AppIntents
 
 extension ProcessInfo {
     static var isRunningForPreviews: Bool {
@@ -58,6 +59,8 @@ struct Provider: TimelineProvider {
             descriptor.sortBy = [.init(\.lastOccurrenceDate)]
             let events = try context.fetch(descriptor)
 
+            AppDependencyManager.shared.add(key: "ModelContainer", dependency: container)
+
             return events
         } catch {
             print(error)
@@ -86,8 +89,10 @@ struct QuickEventRegisterEntryView : View {
                         Text(event.name)
                             .frame(maxWidth: .infinity, alignment: .leading)
 
-                        Button("Track", action: {})
-                            .buttonStyle(.bordered)
+                        Button(intent: CompleteEventIntent(event: event)) {
+                            Text("Track")
+                        }
+                        .buttonStyle(.bordered)
                     }
 
                     if offset < entry.events.count - 1 {
