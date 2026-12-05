@@ -54,9 +54,16 @@ struct Provider: TimelineProvider {
 
             let context = ModelContext(container)
 
+            /*
+             There are different events that happens at different times.
+             I want to surface the ones that are most likely to happen soon
+             depending on the story and how often they are repeated related to the current date
+             */
+
             var descriptor = FetchDescriptor<Event>()
             descriptor.fetchLimit = 3
             descriptor.sortBy = [.init(\.lastOccurrenceDate)]
+
             let events = try context.fetch(descriptor)
 
             AppDependencyManager.shared.add(key: "ModelContainer", dependency: container)
