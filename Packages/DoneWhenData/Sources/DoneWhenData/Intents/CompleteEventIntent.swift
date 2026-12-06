@@ -3,6 +3,10 @@ import AppIntents
 import SwiftData
 import WidgetKit
 
+struct IntentKey {
+    static let modelContainer: String = "ModelContainer"
+}
+
 public struct CompleteEventIntent: AppIntent {
     public static var title: LocalizedStringResource { "Mark event as completed" }
     public static var description: IntentDescription { .init("When perfomed, the event is completed for today") }
@@ -17,7 +21,7 @@ public struct CompleteEventIntent: AppIntent {
     @Parameter(title: "Event ID", description: "Persistent Identifier value for the model")
     public var eventID: String
 
-    @Dependency(key: "ModelContainer")
+    @Dependency(key: IntentKey.modelContainer)
     private var modelContainer: ModelContainer
 
     public func perform() async throws -> some IntentResult {

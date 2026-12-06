@@ -11,12 +11,6 @@ import SwiftData
 import DoneWhenData
 import AppIntents
 
-extension ProcessInfo {
-    static var isRunningForPreviews: Bool {
-        processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
-    }
-}
-
 struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> ProposedEventsEntry {
         ProposedEventsEntry(date: Date(), events: [.init(name: "Take out the trash")])
@@ -45,12 +39,12 @@ struct Provider: TimelineProvider {
         let inMemory: Bool = ProcessInfo.isRunningForPreviews
 
         do {
-            let mode: Mode = if inMemory {
+            let mode: ContainerMode = if inMemory {
                 .inMemory
             } else {
                 .cloudKitSync(try Bundle.main.cloudKitEnvironment)
             }
-            let container = try ContainerLoader.load(with: mode)
+            let container = try ContainerLoader.load(with: mode, isRunningFromApp: false)
 
             let context = ModelContext(container)
 
@@ -66,7 +60,7 @@ struct Provider: TimelineProvider {
 
             let events = try context.fetch(descriptor)
 
-            AppDependencyManager.shared.add(key: "ModelContainer", dependency: container)
+            AppDependencyManager.shared.set(container)
 
             return events
         } catch {

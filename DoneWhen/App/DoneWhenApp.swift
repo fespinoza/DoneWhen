@@ -24,22 +24,14 @@ extension TimeInterval {
     private var oneWeek: TimeInterval { 7 * oneDay }
 }
 
-extension ProcessInfo {
-    static var isRunningForPreviews: Bool {
-        processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1"
-    }
-}
-
 struct ContainerFactory {
-    static let appGroupID = "group.com.fespinozacast.projects.youtube.done-when"
-
     private static func createContainer(inMemory: Bool) throws -> ModelContainer {
-        let mode: Mode = if inMemory {
+        let mode: ContainerMode = if inMemory {
             .inMemory
         } else {
             .cloudKitSync(try Bundle.main.cloudKitEnvironment)
         }
-        let container = try ContainerLoader.load(with: mode)
+        let container = try ContainerLoader.load(with: mode, isRunningFromApp: true)
         return container
     }
 
