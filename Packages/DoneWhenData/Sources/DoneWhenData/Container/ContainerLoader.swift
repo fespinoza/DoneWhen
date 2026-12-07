@@ -1,8 +1,8 @@
+import CoreData
 import Foundation
 import SwiftData
-import CoreData
 
-public struct ContainerLoader {
+public enum ContainerLoader {
     static let appGroupID = "group.com.fespinozacast.projects.youtube.done-when"
 
     private static let appGroupMigrationAttemptedKey = "user_has_attempted_to_migrate_to_app_groups"
@@ -33,7 +33,7 @@ public struct ContainerLoader {
             modelConfiguration = .init(
                 schema: schema,
                 isStoredInMemoryOnly: true,
-                cloudKitDatabase: .none
+                cloudKitDatabase: .none,
             )
 
         case let .cloudKitSync(cloudKitEnvironment):
@@ -57,22 +57,20 @@ public struct ContainerLoader {
 
             modelConfiguration = ModelConfiguration(
                 schema: schema,
-                url: storeURL
+                url: storeURL,
             )
         }
 
-        let container = try ModelContainer(
+        return try ModelContainer(
             for: schema,
             migrationPlan: MigrationPlan.self,
-            configurations: [modelConfiguration]
+            configurations: [modelConfiguration],
         )
-
-        return container
     }
 
     private static func appGroupStoreDirectory() throws -> URL {
         guard let groupURL = FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: appGroupID
+            forSecurityApplicationGroupIdentifier: appGroupID,
         ) else {
             throw LoadError.appGroupNotAvailable
         }
@@ -106,7 +104,7 @@ public struct ContainerLoader {
             destinationOptions: nil,
             withPersistentStoreFrom: oldURL,
             sourceOptions: nil,
-            type: .sqlite
+            type: .sqlite,
         )
         try coordinator.destroyPersistentStore(at: oldURL, type: .sqlite, options: nil)
         print("Finished migrating old store to the new one")
@@ -114,8 +112,8 @@ public struct ContainerLoader {
     }
 }
 
-extension ContainerLoader {
-    public enum LoadError: LocalizedError {
+public extension ContainerLoader {
+    enum LoadError: LocalizedError {
         case appGroupNotAvailable
         case migrationNotAttemptedYet
     }

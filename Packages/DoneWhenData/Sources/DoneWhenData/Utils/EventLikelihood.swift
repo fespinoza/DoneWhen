@@ -16,7 +16,7 @@ public enum EventLikelihood {
     public static func score(
         occurrenceDates: [Date],
         now: Date,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
     ) -> Double {
         let days = Set(occurrenceDates.map { calendar.startOfDay(for: $0) }).sorted()
         guard let first = days.first, let last = days.last else { return 0 }
@@ -24,7 +24,7 @@ public enum EventLikelihood {
         let today = calendar.startOfDay(for: now)
         let daysSince = Double(max(0, dayCount(from: last, to: today, calendar: calendar)))
         let count = days.count
-        let countFraction = Double(min(count, 99)) / 10_000
+        let countFraction = Double(min(count, 99)) / 10000
 
         guard count >= 2 else {
             return 1 + countFraction
@@ -34,15 +34,14 @@ public enum EventLikelihood {
         let average = max(1, span / Double(count - 1))
         let ratio = daysSince / average
 
-        let tier: Int
-        if daysSince > staleFactor * average {
-            tier = 1
+        let tier: Int = if daysSince > staleFactor * average {
+            1
         } else if daysSince >= average - 1 {
-            tier = 4
+            4
         } else if daysSince >= average - 2 {
-            tier = 3
+            3
         } else {
-            tier = 2
+            2
         }
 
         let ratioFraction = 0.98 * ratio / (ratio + 1)
@@ -53,7 +52,7 @@ public enum EventLikelihood {
         _ events: [Event],
         limit: Int = 3,
         now: Date = .now,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
     ) -> [Event] {
         events
             .map { event in

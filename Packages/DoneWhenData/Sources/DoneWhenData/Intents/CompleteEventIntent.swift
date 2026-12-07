@@ -1,9 +1,9 @@
-import Foundation
 import AppIntents
+import Foundation
 import SwiftData
 import WidgetKit
 
-struct IntentKey {
+enum IntentKey {
     static let modelContainer: String = "ModelContainer"
 }
 

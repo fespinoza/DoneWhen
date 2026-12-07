@@ -23,7 +23,7 @@ public enum ModelsV3: VersionedSchema {
             repeatInterval: Int? = nil,
             repeatPeriod: RepeatPeriod? = nil,
             lastOccurrenceDate: Date? = nil,
-            descriptionContent: String = ""
+            descriptionContent: String = "",
         ) {
             self.name = name
             self.creationDate = creationDate
@@ -60,7 +60,7 @@ public enum ModelsV3: VersionedSchema {
 
     @Model
     public class Occurrence {
-        public var event: Event? = nil
+        public var event: Event?
 
         public var date: Date = Date()
 

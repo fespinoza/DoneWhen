@@ -1,6 +1,6 @@
-import SwiftUI
-import SwiftData
 import DoneWhenData
+import SwiftData
+import SwiftUI
 
 public struct OccurrenceListView: View {
     @Environment(\.modelContext) private var modelContext
@@ -159,7 +159,8 @@ private struct OccurrenceFeedRow: View {
 
     private var actionName: String {
         guard let name = occurrence.event?.name.trimmingCharacters(in: .whitespacesAndNewlines),
-              !name.isEmpty else {
+              !name.isEmpty
+        else {
             return "No Action"
         }
 
@@ -172,7 +173,8 @@ private struct OccurrenceFeedRow: View {
 
     private var repeatText: String? {
         guard let interval = occurrence.event?.repeatInterval,
-              let period = occurrence.event?.repeatPeriod else {
+              let period = occurrence.event?.repeatPeriod
+        else {
             return nil
         }
 

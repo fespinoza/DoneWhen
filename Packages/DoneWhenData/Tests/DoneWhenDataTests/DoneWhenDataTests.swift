@@ -1,6 +1,6 @@
+@testable import DoneWhenData
 import Foundation
 import Testing
-@testable import DoneWhenData
 
 struct EventLikelihoodTests {
     let calendar: Calendar = {
@@ -20,7 +20,7 @@ struct EventLikelihoodTests {
 
     /// Four occurrences, every `interval` days, the latest `lastDaysAgo` days ago.
     func pattern(interval: Int, lastDaysAgo: Int, count: Int = 4) -> [Date] {
-        (0..<count).map { daysAgo(lastDaysAgo + $0 * interval) }
+        (0 ..< count).map { daysAgo(lastDaysAgo + $0 * interval) }
     }
 
     func tier(_ dates: [Date]) -> Int {

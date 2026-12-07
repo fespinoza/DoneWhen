@@ -1,5 +1,5 @@
-import SwiftUI
 import DoneWhenData
+import SwiftUI
 
 struct SettingsView: View {
     @AppStorage(Anonymization.preferenceKey) private var anonymizeData = false
@@ -9,7 +9,7 @@ struct SettingsView: View {
             Section {
                 Toggle("Anonymize data", isOn: Binding(
                     get: { anonymizeData && Anonymization.isAvailable },
-                    set: { anonymizeData = $0 }
+                    set: { anonymizeData = $0 },
                 ))
                 .disabled(!Anonymization.isAvailable)
             } footer: {

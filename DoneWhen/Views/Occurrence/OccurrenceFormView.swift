@@ -1,6 +1,6 @@
-import SwiftUI
-import SwiftData
 import DoneWhenData
+import SwiftData
+import SwiftUI
 
 struct OccurrenceFormView: View {
     @Environment(\.dismiss) private var dismiss
@@ -15,7 +15,7 @@ struct OccurrenceFormView: View {
         case newForEvent(Event)
     }
 
-    @State private var selectedEvent: Event? = nil
+    @State private var selectedEvent: Event?
     @State private var date: Date = Date()
     @State private var step: WizardStep = .action
 
@@ -26,9 +26,9 @@ struct OccurrenceFormView: View {
         var title: String {
             switch self {
             case .action:
-                return "Choose Event Type"
+                "Choose Event Type"
             case .occurrenceDate:
-                return "Register Event"
+                "Register Event"
             }
         }
     }
@@ -192,7 +192,7 @@ private struct OccurrenceActionSelectionView: View {
             if filteredEvents.isEmpty {
                 ContentUnavailableView(
                     trimmedSearchText.isEmpty ? "No Actions" : "No Matching Actions",
-                    systemImage: "checkmark.circle"
+                    systemImage: "checkmark.circle",
                 )
             } else {
                 ForEach(filteredEvents) { event in
@@ -230,12 +230,12 @@ private struct OccurrenceActionSelectionView: View {
         .searchable(
             text: $searchText,
             placement: .navigationBarDrawer(displayMode: .always),
-            prompt: Text("Find or create an action")
+            prompt: Text("Find or create an action"),
         )
         #else
         .searchable(
             text: $searchText,
-            prompt: Text("Find or create an action")
+            prompt: Text("Find or create an action"),
         )
         #endif
 //        .searchFocused($isSearchFocused)

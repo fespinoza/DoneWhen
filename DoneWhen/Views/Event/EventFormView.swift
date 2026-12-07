@@ -1,6 +1,6 @@
-import SwiftUI
-import SwiftData
 import DoneWhenData
+import SwiftData
+import SwiftUI
 
 struct EditEventFormView: View {
     @Environment(\.dismiss) private var dismiss
@@ -27,7 +27,7 @@ struct EditEventFormView: View {
 
                 if hasRepeat {
                     HStack {
-                        Stepper(value: $repeatInterval, in: 1...365) {
+                        Stepper(value: $repeatInterval, in: 1 ... 365) {
                             Text(repeatInterval.formatted())
                         }
 
@@ -101,8 +101,8 @@ struct EditEventFormView: View {
                 name: "Hello World",
                 creationDate: Date(),
                 repeatInterval: 3,
-                repeatPeriod: .week
-            )
+                repeatPeriod: .week,
+            ),
         )
         .frame(width: 400, height: 300)
     }

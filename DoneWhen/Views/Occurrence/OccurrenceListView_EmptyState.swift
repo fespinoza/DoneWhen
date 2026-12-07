@@ -36,4 +36,3 @@ extension OccurrenceListView {
         .navigationTitle(Text("Preview"))
     }
 }
-

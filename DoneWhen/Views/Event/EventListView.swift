@@ -1,6 +1,6 @@
-import SwiftUI
-import SwiftData
 import DoneWhenData
+import SwiftData
+import SwiftUI
 
 struct ActionWorkflowView: View {
     @State var selectedEvent: Event?
@@ -22,12 +22,12 @@ public struct EventListView: View {
             .searchable(
                 text: $searchText,
                 placement: .navigationBarDrawer(displayMode: .always),
-                prompt: Text("Find or create an activity to track")
+                prompt: Text("Find or create an activity to track"),
             )
         #else
             .searchable(
                 text: $searchText,
-                prompt: Text("Find or create an activity to track")
+                prompt: Text("Find or create an activity to track"),
             )
         #endif
         .searchFocused($isSearchFocused)
@@ -57,7 +57,7 @@ struct EventQueryListView: View {
         self._selectedEvent = selectedEvent
         self.searchText = searchText
     }
-    
+
     var body: some View {
         List {
             ForEach(events) { event in
@@ -84,7 +84,7 @@ struct EventQueryListView: View {
             }
             .onDelete(perform: deleteEvents)
 
-            if events.isEmpty && !searchText.isEmpty {
+            if events.isEmpty, !searchText.isEmpty {
                 Button("Create action: \(searchText)") {
                     let newEvent = Event(name: searchText, creationDate: Date())
                     modelContext.insert(newEvent)
@@ -105,7 +105,7 @@ struct EventQueryListView: View {
 //            }
 //        }
     }
-    
+
     private func deleteEvents(offsets: IndexSet) {
         for index in offsets {
             modelContext.delete(events[index])

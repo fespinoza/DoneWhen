@@ -1,6 +1,6 @@
-import SwiftUI
-import SwiftData
 import DoneWhenData
+import SwiftData
+import SwiftUI
 
 extension Event {
     var repetitionStateColor: Color {
@@ -8,21 +8,19 @@ extension Event {
             let daysSinceLastOccurrence = Calendar.current.dateComponents(
                 [.day, .month, .year],
                 from: lastOccurrenceDate,
-                to: Date()
+                to: Date(),
             ).day
 
             if let daysSinceLastOccurrence {
                 let weeksSinceLastOccurrence = daysSinceLastOccurrence / 7
 
-                let color = if weeksSinceLastOccurrence == 0 {
+                return if weeksSinceLastOccurrence == 0 {
                     Color.green
                 } else if weeksSinceLastOccurrence < repeatInterval {
                     Color.yellow
                 } else {
                     Color.red
                 }
-
-                return color
             } else {
                 return Color.orange
             }
@@ -47,7 +45,7 @@ extension Event {
         return Calendar.current.dateComponents(
             [.day, .month, .year],
             from: lastOccurrence.date,
-            to: Date()
+            to: Date(),
         ).day
     }
 
@@ -57,11 +55,10 @@ extension Event {
         return Calendar.current.dateComponents(
             [.weekOfYear],
             from: lastOccurrence.date,
-            to: Date()
+            to: Date(),
         ).weekOfYear
     }
 }
-
 
 public struct EventByNameListView: View {
     @State private var eventToEdit: Event?
@@ -99,7 +96,7 @@ public struct EventByNameListView: View {
                 filterText: filterText,
                 ascending: ascending,
                 sortByName: sortCase == .alphabetically,
-                displayName: { Anonymization.displayName($0, enabled: anonymizeData) }
+                displayName: { Anonymization.displayName($0, enabled: anonymizeData) },
             )
         }
 
@@ -154,7 +151,7 @@ public struct EventByNameListView: View {
             Button(
                 role: .destructive,
                 action: { delete(event) },
-                label: { Label("Delete", systemImage: "trash") }
+                label: { Label("Delete", systemImage: "trash") },
             )
         }
 
@@ -176,7 +173,7 @@ public struct EventByNameListView: View {
                 .foregroundStyle(Color.white)
                 .background(
                     Circle()
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(Color.accentColor),
                 )
         }
     }
@@ -186,7 +183,7 @@ public struct EventByNameListView: View {
             ascending: ascending,
             sortCase: sortCase,
             filterText: filterText,
-            eventToEdit: $eventToEdit
+            eventToEdit: $eventToEdit,
         )
         .searchable(text: $filterText, prompt: Text("Find events"))
         .sheet(item: $eventToEdit, content: { event in

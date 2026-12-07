@@ -5,9 +5,9 @@
 //  Created by Felipe Espinoza on 22/06/2026.
 //
 
-import SwiftUI
-import SwiftData
 import DoneWhenData
+import SwiftData
+import SwiftUI
 
 extension TimeInterval {
     var hour: TimeInterval { hours }
@@ -24,15 +24,14 @@ extension TimeInterval {
     private var oneWeek: TimeInterval { 7 * oneDay }
 }
 
-struct ContainerFactory {
+enum ContainerFactory {
     private static func createContainer(inMemory: Bool) throws -> ModelContainer {
         let mode: ContainerMode = if inMemory {
             .inMemory
         } else {
-            .cloudKitSync(try Bundle.main.cloudKitEnvironment)
+            try .cloudKitSync(Bundle.main.cloudKitEnvironment)
         }
-        let container = try ContainerLoader.load(with: mode, isRunningFromApp: true)
-        return container
+        return try ContainerLoader.load(with: mode, isRunningFromApp: true)
     }
 
     static func testContainer() throws -> ModelContainer {
@@ -46,20 +45,20 @@ struct ContainerFactory {
             name: "Cut kids nails",
             creationDate: Date(),
             repeatInterval: 1,
-            repeatPeriod: .week
+            repeatPeriod: .week,
         )
         let trash = Event(
             name: "Take out trash",
             creationDate: Date(),
             repeatInterval: 2,
-            repeatPeriod: .week
+            repeatPeriod: .week,
         )
         let vacuumClean = Event(
             name: "Vacuum clean",
             creationDate: Date(),
             descriptionContent: """
             Use both Fido and the manual vacuum cleaner in both floors
-            """
+            """,
         )
 
         let cleanBathroom = Event(
@@ -72,7 +71,7 @@ struct ContainerFactory {
             creationDate: Date(),
         )
 
-        let _ = [
+        _ = [
             Occurrence(event: cutNails, date: Date()),
             Occurrence(event: cutNails, date: Date().addingTimeInterval(-1.day)),
             Occurrence(event: cutNails, date: Date().addingTimeInterval(-2.days)),
@@ -121,7 +120,7 @@ struct DoneWhenApp: App {
                 .tabItem {
                     Label(
                         "Timeline",
-                        systemImage: "point.topright.arrow.triangle.backward.to.point.bottomleft.scurvepath.fill"
+                        systemImage: "point.topright.arrow.triangle.backward.to.point.bottomleft.scurvepath.fill",
                     )
                 }
 

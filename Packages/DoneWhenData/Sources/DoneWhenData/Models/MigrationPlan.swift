@@ -18,7 +18,7 @@ public enum MigrationPlan: SchemaMigrationPlan {
                     event.lastOccurrenceDate = event.occurrences?.map(\.date).sorted().last
                 }
                 try context.save()
-            }
+            },
         ),
         .lightweight(fromVersion: ModelsV2.self, toVersion: ModelsV3.self),
     ]

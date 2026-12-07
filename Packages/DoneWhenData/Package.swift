@@ -8,7 +8,7 @@ let package = Package(
     products: [
         .library(
             name: "DoneWhenData",
-            targets: ["DoneWhenData"]
+            targets: ["DoneWhenData"],
         ),
     ],
     targets: [
@@ -25,5 +25,5 @@ let package = Package(
                 .enableUpcomingFeature("ApproachableConcurrency"),
             ],
         ),
-    ]
+    ],
 )

@@ -1,28 +1,28 @@
 //
-//  DoneWhenWidgets.swift
+//  QuickEventRegisterWidget.swift
 //  DoneWhenWidgets
 //
 //  Created by Felipe Espinoza on 29/11/2026.
 //
 
-import WidgetKit
-import SwiftUI
-import SwiftData
-import DoneWhenData
 import AppIntents
+import DoneWhenData
+import SwiftData
+import SwiftUI
+import WidgetKit
 
 struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> ProposedEventsEntry {
         ProposedEventsEntry(date: Date(), events: [.init(name: "Take out the trash")])
     }
 
-    func getSnapshot(in context: Context, completion: @escaping (ProposedEventsEntry) -> ()) {
+    func getSnapshot(in context: Context, completion: @escaping (ProposedEventsEntry) -> Void) {
         completion(dataAsEntry())
     }
 
-    func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> ()) {
+    func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> Void) {
         let entries: [ProposedEventsEntry] = [
-            dataAsEntry()
+            dataAsEntry(),
         ]
         let timeline = Timeline(entries: entries, policy: .after(.now.addingTimeInterval(60 * 60)))
         completion(timeline)
@@ -31,7 +31,7 @@ struct Provider: TimelineProvider {
     func dataAsEntry() -> ProposedEventsEntry {
         ProposedEventsEntry(
             date: Date(),
-            events: loadData()
+            events: loadData(),
         )
     }
 
@@ -42,7 +42,7 @@ struct Provider: TimelineProvider {
             let mode: ContainerMode = if inMemory {
                 .inMemory
             } else {
-                .cloudKitSync(try Bundle.main.cloudKitEnvironment)
+                try .cloudKitSync(Bundle.main.cloudKitEnvironment)
             }
             let container = try ContainerLoader.load(with: mode, isRunningFromApp: false)
 
@@ -66,7 +66,7 @@ struct ProposedEventsEntry: TimelineEntry {
     let events: [Event]
 }
 
-struct QuickEventRegisterEntryView : View {
+struct QuickEventRegisterEntryView: View {
     var entry: Provider.Entry
 
     var body: some View {
@@ -107,7 +107,7 @@ struct QuickEventRegisterWidget: Widget {
         }
         .configurationDisplayName("Quick Register Events")
         .description(
-            "Here is a list of the most likely to happen events, to be tracked directly from your home screen"
+            "Here is a list of the most likely to happen events, to be tracked directly from your home screen",
         )
     }
 }
@@ -120,8 +120,8 @@ struct QuickEventRegisterWidget: Widget {
         events: [
             .init(name: "Take out the trash"),
             .init(name: "Shave"),
-            .init(name: "Vacuum clean by only upstairs, today")
-        ]
+            .init(name: "Vacuum clean by only upstairs, today"),
+        ],
     )
     ProposedEventsEntry(date: .now, events: [])
 }

@@ -5,11 +5,10 @@
 //  Created by Felipe Espinoza on 17/08/2026.
 //
 
-import Testing
 import Foundation
+import Testing
 
 struct DoneWhenTests {
-
     struct DateParts: Sendable {
         let year: Int
         let month: Int
@@ -28,29 +27,29 @@ struct DoneWhenTests {
             DayComparisonCase(
                 from: DateParts(year: 2026, month: 8, day: 3),
                 to: DateParts(year: 2026, month: 8, day: 10),
-                expectedDays: 7
+                expectedDays: 7,
             ),
             DayComparisonCase(
                 from: DateParts(year: 2026, month: 8, day: 3),
                 to: DateParts(year: 2026, month: 8, day: 3),
-                expectedDays: 0
+                expectedDays: 0,
             ),
             DayComparisonCase(
                 from: DateParts(year: 2026, month: 8, day: 10),
                 to: DateParts(year: 2026, month: 8, day: 3),
-                expectedDays: -7
+                expectedDays: -7,
             ),
             DayComparisonCase(
                 from: DateParts(year: 2026, month: 2, day: 27),
                 to: DateParts(year: 2026, month: 3, day: 1),
-                expectedDays: 2
+                expectedDays: 2,
             ),
             DayComparisonCase(
                 from: DateParts(year: 2026, month: 12, day: 30),
                 to: DateParts(year: 2027, month: 1, day: 2),
-                expectedDays: 3
-            )
-        ]
+                expectedDays: 3,
+            ),
+        ],
     )
     func compareDaysBetweenReturnsExpectedDayDifference(testCase: DayComparisonCase) throws {
         let calendar: Calendar = .current
@@ -67,29 +66,29 @@ struct DoneWhenTests {
             DayComparisonCase(
                 from: DateParts(year: 2026, month: 8, day: 3),
                 to: DateParts(year: 2026, month: 8, day: 10),
-                expectedDays: 7
+                expectedDays: 7,
             ),
             DayComparisonCase(
                 from: DateParts(year: 2026, month: 8, day: 3),
                 to: DateParts(year: 2026, month: 8, day: 3),
-                expectedDays: 0
+                expectedDays: 0,
             ),
             DayComparisonCase(
                 from: DateParts(year: 2026, month: 8, day: 10),
                 to: DateParts(year: 2026, month: 8, day: 3),
-                expectedDays: -7
+                expectedDays: -7,
             ),
             DayComparisonCase(
                 from: DateParts(year: 2026, month: 2, day: 27),
                 to: DateParts(year: 2026, month: 3, day: 1),
-                expectedDays: 2
+                expectedDays: 2,
             ),
             DayComparisonCase(
                 from: DateParts(year: 2026, month: 12, day: 30),
                 to: DateParts(year: 2027, month: 1, day: 2),
-                expectedDays: 3
-            )
-        ]
+                expectedDays: 3,
+            ),
+        ],
     )
     func `other test`(testCase: DayComparisonCase) throws {
         let calendar: Calendar = .current
@@ -108,21 +107,19 @@ struct DoneWhenTests {
                 year: parts.year,
                 month: parts.month,
                 day: parts.day,
-                hour: 12
-            )
+                hour: 12,
+            ),
         ))
     }
-
 }
 
 func compareDaysBetween(from: Date, to: Date) -> Int? {
     Calendar.current.dateComponents(
         [.day, .month, .year],
         from: from,
-        to: to
+        to: to,
     ).day
 }
-
 
 func aiCompareDaysBetween(from: Date, to: Date) -> Int? {
     let calendar: Calendar = .current

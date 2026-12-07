@@ -1,9 +1,9 @@
-import WidgetKit
 import AppIntents
 import SwiftData
+import WidgetKit
 
-extension AppDependencyManager {
-    public func set(_ modelContainer: ModelContainer) {
+public extension AppDependencyManager {
+    func set(_ modelContainer: ModelContainer) {
         add(key: IntentKey.modelContainer, dependency: modelContainer)
     }
 }

@@ -12,7 +12,7 @@ public struct EventDisplayItem: Identifiable {
         filterText: String,
         ascending: Bool,
         sortByName: Bool,
-        displayName: (String) -> String
+        displayName: (String) -> String,
     ) -> [EventDisplayItem] {
         let items = events.map { EventDisplayItem(event: $0, name: displayName($0.name)) }
             .filter { filterText.isEmpty || $0.name.localizedStandardContains(filterText) }

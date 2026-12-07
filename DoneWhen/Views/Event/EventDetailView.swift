@@ -1,6 +1,6 @@
-import SwiftUI
-import SwiftData
 import DoneWhenData
+import SwiftData
+import SwiftUI
 
 struct EventDetailView: View {
     @AppStorage(Anonymization.preferenceKey) private var anonymizeData = false
@@ -20,9 +20,9 @@ struct EventDetailView: View {
 
         var id: String {
             switch self {
-            case .occurrence(let occurrence):
+            case let .occurrence(occurrence):
                 occurrence.id.hashValue.description
-            case .interval(let index, _):
+            case let .interval(index, _):
                 index.formatted()
             }
         }
@@ -47,7 +47,7 @@ struct EventDetailView: View {
             let difference = Calendar.current.dateComponents(
                 [.day],
                 from: calendar.startOfDay(for: previous.date),
-                to: calendar.startOfDay(for: current.date)
+                to: calendar.startOfDay(for: current.date),
             )
 
             if let days = difference.day {
@@ -66,10 +66,10 @@ struct EventDetailView: View {
         let intervals = occurrencesAndIntervals.compactMap { row -> Int? in
             switch row {
             case .occurrence:
-                return nil
+                nil
 
-            case .interval(_, let interval):
-                return interval
+            case let .interval(_, interval):
+                interval
             }
         }
 
@@ -109,7 +109,7 @@ struct EventDetailView: View {
                 ContentUnavailableView(
                     "No Occurrences",
                     systemImage: "calendar.badge.exclamationmark",
-                    description: Text("There are no recorded occurrences for this action yet.")
+                    description: Text("There are no recorded occurrences for this action yet."),
                 )
             } else {
                 HStack {
@@ -123,10 +123,10 @@ struct EventDetailView: View {
 
                 ForEach(occurrencesAndIntervals) { row in
                     switch row {
-                    case .occurrence(let occurrence):
+                    case let .occurrence(occurrence):
                         occurrenceRow(for: occurrence)
 
-                    case .interval(_, let interval):
+                    case let .interval(_, interval):
                         Text("\(interval) days")
                             .foregroundStyle(Color.secondary)
                             .listRowInsets(EdgeInsets(top: 0, leading: 60, bottom: 0, trailing: 0))
@@ -206,7 +206,7 @@ struct EventDetailView: View {
         .frame(maxWidth: .infinity)
         .background(
             RoundedRectangle(cornerRadius: 12)
-                .foregroundStyle(Color.secondary.opacity(0.4))
+                .foregroundStyle(Color.secondary.opacity(0.4)),
         )
     }
 

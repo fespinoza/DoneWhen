@@ -24,7 +24,8 @@ public struct TextAnonymizer: Sendable {
         for key in keys {
             guard !key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                   let replacement = dictionary[key],
-                  !replacement.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                  !replacement.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            else {
                 throw ConfigurationError.invalidEntry
             }
             guard !seen.contains(where: {
@@ -35,7 +36,7 @@ public struct TextAnonymizer: Sendable {
             seen.append(key)
         }
         self.keys = keys
-        replacements = dictionary
+        self.replacements = dictionary
     }
 
     public static func load(bundle: Bundle = .main) throws -> TextAnonymizer {
@@ -72,8 +73,8 @@ public struct TextAnonymizer: Sendable {
                 for key in keys {
                     guard let range = text.range(
                         of: key, options: [.anchored, .caseInsensitive],
-                        range: position..<text.endIndex,
-                        locale: Locale(identifier: "en_US_POSIX")
+                        range: position ..< text.endIndex,
+                        locale: Locale(identifier: "en_US_POSIX"),
                     ),
                     range.upperBound == text.endIndex || !isWordCharacter(at: range.upperBound) else {
                         continue
@@ -88,7 +89,7 @@ public struct TextAnonymizer: Sendable {
                 position = matchedRange.upperBound
             } else {
                 let next = scalars.index(after: position)
-                result += text[position..<next]
+                result += text[position ..< next]
                 position = next
             }
         }

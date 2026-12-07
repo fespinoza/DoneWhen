@@ -1,5 +1,5 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct PreviewDataContainer<Content: View>: View {
     let content: () -> Content
